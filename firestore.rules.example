@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Ứng dụng này chỉ truy cập Firestore qua Cloudflare Worker (Service Account).
+    // Khóa toàn bộ truy cập từ Firebase Web SDK để tránh lộ dữ liệu nếu ai đó lộ API key.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
